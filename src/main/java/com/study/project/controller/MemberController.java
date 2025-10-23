@@ -16,8 +16,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.study.project.dto.ArticleRequest;
+import com.study.project.dto.ArticleResponse;
 import com.study.project.dto.MemberRequest;
 import com.study.project.dto.MemberResponse;
+import com.study.project.service.ArticleService;
 import com.study.project.service.MemberService;
 
 import jakarta.servlet.ServletException;
@@ -73,14 +76,35 @@ public class MemberController {
         memberService.deleteById(id);
     }
 
+//    게시글 생성
     @PostMapping("/{id}/articles")
     @ResponseStatus(HttpStatus.CREATED)
-    public ArticleResponse postArticle(@PathVariable("id") Long id, @RequestBody ArticleRequest articleRequest) {
+    public ArticleResponse postArticle(
+    		@PathVariable("id") Long id, 
+    		@RequestBody ArticleRequest articleRequest
+    ) {
         return articleService.create(id, articleRequest);
     }
 
+//    redirect 예제
+//    @GetMapping("{id}/articles")
+//    public void getArticle(
+//    		@PathVariable("id") Long id, 
+//    		HttpServletResponse response
+//    ) throws ServletException, IOException {
+//    		response.sendRedirect("api/articles?memberId = " + id);
+//	}
+    
+//    forward 예제
     @GetMapping("/{id}/articles")
-    public void getArticle(@PathVariable("id") Long id, HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.getSession().getServletContext().getRequestDispatcher("/api/articles?memberId=" + id).forward(request, response);
+    public void getArticle(
+    		@PathVariable("id") Long id, 
+    		HttpServletRequest request, 
+    		HttpServletResponse response
+    ) throws ServletException, IOException {
+        request.getSession()
+        	.getServletContext()
+        	.getRequestDispatcher("/api/articles?memberId=" + id)
+        	.forward(request, response);
     }
 }
