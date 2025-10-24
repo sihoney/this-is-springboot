@@ -73,23 +73,30 @@ public class ArticleService {
                 .map(this::mapToArticleResponse);
     }
 
-public ArticleResponse findById(Long id) {
-    Article article = articleRepository.findById(id).orElseThrow(NotFoundException::new);
-    return mapToArticleResponse(article);
-}
+	public ArticleResponse findById(Long id) {
+	    Article article = articleRepository.findById(id).orElseThrow(NotFoundException::new);
+	    return mapToArticleResponse(article);
+	}
 
     public ArticleResponse update(Long id, ArticleRequest articleRequest) {
-        Article article = articleRepository.findById(id).orElseThrow(NotFoundException::new);
+//    	1. 게시글 확인
+        Article article = articleRepository.findById(id)
+        		.orElseThrow(NotFoundException::new);
+        
+//        2. 게시글 수정
         article.setTitle(articleRequest.getTitle());
         article.setDescription(articleRequest.getDescription());
         articleRepository.save(article);
+        
+//        3. 객체 변환
         return mapToArticleResponse(article);
     }
 
-public void delete(Long id) {
-    Article article = articleRepository.findById(id).orElseThrow(NotFoundException::new);
-    articleRepository.delete(article);
-}
+	public void delete(Long id) {
+	    Article article = articleRepository.findById(id)
+	    		.orElseThrow(NotFoundException::new);
+	    articleRepository.delete(article);
+	}
 
     private ArticleResponse mapToArticleResponse(Article article) {
         return ArticleResponse.builder()

@@ -30,6 +30,7 @@ public class MemberService {
         return mapToMemberResponse(member);
     }
 
+//    트랜잭션 (여러 작업을 하나의 작업처럼 묶어서 실행)
     @Transactional
     public List<MemberResponse> createList(List<MemberRequest> memberRequests) {
         List<MemberResponse> memberResponseList = memberRequests.stream()
@@ -63,7 +64,7 @@ public class MemberService {
 //    02. 회원 수정 및 삭제
     public MemberResponse update(Long id, MemberRequest memberRequest) {
         Member member = memberRepository.findById(id)
-        		.orElseThrow(NotFoundException::new);
+        		.orElseThrow(NotFoundException::new); 
         
         // password, enabled 필드를 유지해야 하므로 나머지 항목들만 업데이트
         member.setName(memberRequest.getName());

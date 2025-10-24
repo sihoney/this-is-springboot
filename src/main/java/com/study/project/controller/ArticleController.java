@@ -27,8 +27,12 @@ import lombok.RequiredArgsConstructor;
 public class ArticleController {
     private final ArticleService articleService;
 
+//    1. 전체 조회
+//    required=false --> null 값 전달 가능
     //@GetMapping
-    public List<ArticleResponse> getAll(@RequestParam(name= "memberId", required=false) Long memberId) {
+    public List<ArticleResponse> getAll(
+    		@RequestParam(name= "memberId", required=false) Long memberId
+    ) {
         if (memberId == null) {
             return articleService.findAll();
         } else {
@@ -46,16 +50,19 @@ public class ArticleController {
         }
     }
 
+//   2. 특정 게시글 조회
     @GetMapping("/{id}")
     public ArticleResponse get(@PathVariable("id") Long id) {
         return articleService.findById(id);
     }
 
+//    3. 게시글 수정
     @PutMapping("/{id}")
     public ArticleResponse put(@PathVariable("id") Long id, @RequestBody ArticleRequest articleRequest) {
         return articleService.update(id, articleRequest);
     }
 
+//    4. 게시글 삭제
     @DeleteMapping("/{id}")
     public void delete(@PathVariable("id") Long id) {
         articleService.delete(id);

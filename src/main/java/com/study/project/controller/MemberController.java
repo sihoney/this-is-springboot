@@ -41,6 +41,13 @@ public class MemberController {
     public MemberResponse post(@RequestBody MemberRequest memberRequest) {
         return memberService.create(memberRequest);
     }
+    
+//    트랜잭션 (여러 작업을 하나의 작업처럼 묶어서 수행)
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public List<MemberResponse> postBatch(@RequestBody List<MemberRequest> memberRequests) {
+    	return memberService.createList(memberRequests);   
+    }
 
 //    02. 회원 조회
     @GetMapping
